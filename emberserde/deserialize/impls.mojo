@@ -471,6 +471,9 @@ __extension Tuple(Deserializable):
             _prepend_index(e, filled)
             raise e^
 
+        comptime assert conforms_to(
+            Self, Movable
+        ), "Tuple deserialize requires Movable elements"
         return result^
 
 

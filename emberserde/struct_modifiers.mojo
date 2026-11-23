@@ -96,7 +96,7 @@ def arm_tag[AT: AnyType]() -> String:
 # case transitions (`fooBar`, `HTTPServer` -> `http`, `server`). So the same
 # policy works whether the field was written snake_case, camelCase, PascalCase,
 # etc. — we do not assume snake_case input.
-def _split_words(name: StringSlice) -> List[String]:
+def _split_words(name: StringSpan) -> List[String]:
     var words = List[String]()
     var cur = String()
     var bytes = name.as_bytes()

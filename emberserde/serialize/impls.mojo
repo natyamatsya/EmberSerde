@@ -183,7 +183,7 @@ __extension Pointer(Serializable):
         emberserde.serialize.serialize(rebind[GenericPtr](self)[], s)
 
 
-# `StringSlice` is only a comptime alias for `StringSpan` now, and `__extension`
+# `StringSpan` is only a comptime alias for `StringSpan` now, and `__extension`
 # needs the underlying struct. Covers `StaticString` too, which is just
 # `StringSpan[ImmStaticOrigin]`.
 # Non-owning view: serialize-only, same precedent as `Pointer`.

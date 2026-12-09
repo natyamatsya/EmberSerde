@@ -926,7 +926,7 @@ def test_entity_expansion_is_capped() raises:
         doc += '">'
     doc += ']><value a="&a9;"/>'
     var f = parse_error(doc)
-    assert_true(f.message.find("amplification") >= 0, f.message)
+    assert_true("amplification" in f.message, f.message)
 
 
 def _utf16(s: String, le: Bool, bom: Bool) -> List[UInt8]:

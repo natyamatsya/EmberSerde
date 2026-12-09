@@ -78,6 +78,18 @@ from emberserde.utils import Base
 from _text_utils import codepoint_string, hex_value, is_digit
 
 
+# `String.find` returns `Int` (-1 when absent) on Mojo 1.2.0 and
+# `Optional[Int]` on 1.3; the overload picks the form the compiler returns.
+@always_inline
+def _offset(found: Int) -> Int:
+    return found
+
+
+@always_inline
+def _offset(found: Optional[Int]) -> Int:
+    return found.or_else(-1)
+
+
 # The field is written as an attribute of its struct's element.
 @fieldwise_init
 struct XmlAttr(Base):
@@ -877,7 +889,7 @@ def _declared_encoding(b: Span[Byte, _], start: Int) -> String:
             return String()
         end += 1
     var decl = _slice(b, start, end)
-    var at = Int(decl.find("encoding"))
+    var at = _offset(decl.find("encoding"))
     if at < 0:
         return String()
     var d = decl.as_bytes()
@@ -1268,7 +1280,7 @@ struct XmlReader(Movable):
     # A Name in a DTD declaration, which Namespaces in XML §3 makes a QName.
     def _qname(mut self) raises DeserializationError -> String:
         var n = self._name()
-        var at = Int(n.find(":"))
+        var at = _offset(n.find(":"))
         if at >= 0:
             var b = n.as_bytes()
             if not _is_ncname(_slice(b, 0, at)) or not _is_ncname(
@@ -1951,7 +1963,7 @@ struct XmlReader(Movable):
     def _split(
         self, qname: String
     ) raises DeserializationError -> Tuple[String, String]:
-        var at = Int(qname.find(":"))
+        var at = _offset(qname.find(":"))
         if at < 0:
             return (String(), qname.copy())
         var b = qname.as_bytes()

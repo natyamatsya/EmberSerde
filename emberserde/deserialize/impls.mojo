@@ -300,12 +300,15 @@ __extension Dict(Appendable, Deserializable):
         ), "Dict append requires Deinitable keys and values"
         comptime KT = downcast[Self.K, KeyElement & Deinitable]
         comptime VT = downcast[Self.V, Movable & Deinitable]
-        ref into = rebind[Dict[KT, VT, Self.H]](self)
+        # The default hasher, as in `deserialize`: the hasher parameter is
+        # `H: Hasher` on Mojo 1.2.0 and `S: HasherBuilder` on 1.3, so no
+        # spelling names it on both.
+        ref into = rebind[Dict[KT, VT]](self)
 
         def put(var k: KT, var v: VT) {mut into}:
             into[k^] = v^
 
-        var drain = rebind_var[Dict[KT, VT, Self.H]](other^)
+        var drain = rebind_var[Dict[KT, VT]](other^)
         for var entry in drain.take_items():
             entry^.deinit_with(put)
 
@@ -332,7 +335,9 @@ __extension Dict(Appendable, Deserializable):
                 raise e^
             idx += 1
         m.end()
-        return rebind_var[Self](result^)
+        # On Mojo 1.3 `Dict` is `Movable` only where its hasher builder is;
+        # `downcast` states it on both versions.
+        return rebind_var[downcast[Self, Movable]](result^)
 
 
 __extension Set(Deserializable):
@@ -353,7 +358,7 @@ __extension Set(Deserializable):
             result.add(_element[ET](seq, idx))
             idx += 1
         seq.end()
-        return rebind_var[Self](result^)
+        return rebind_var[downcast[Self, Movable]](result^)
 
 
 __extension Deque(Deserializable):
@@ -395,7 +400,9 @@ __extension Counter(Deserializable):
     def deserialize(
         mut d: Some[Deserializer],
     ) raises DeserializationError -> Self:
-        var result = Self()
+        # Built with the default hasher (`Self()` needs a `Defaultable`
+        # hasher builder on Mojo 1.3) and rebound, as `Dict` above.
+        var result = Counter[Self.V]()
         var m = d.begin_map()
         var idx = 0
         while m.has_next():
@@ -407,7 +414,7 @@ __extension Counter(Deserializable):
                 raise e^
             idx += 1
         m.end()
-        return result^
+        return rebind_var[downcast[Self, Movable]](result^)
 
 
 __extension Array(Deserializable):

@@ -501,7 +501,11 @@ __extension ArcPointer(Deserializable):
     def deserialize(
         mut d: Some[Deserializer],
     ) raises DeserializationError -> Self:
-        return Self(emberserde.deserialize.deserialize[Self.T](d))
+        return rebind_var[Self](
+            ArcPointer(
+                emberserde.deserialize.deserialize[downcast[Self.T, Movable]](d)
+            )
+        )
 
 
 # Lives here, after the extensions, for the same reason as `serialize` in

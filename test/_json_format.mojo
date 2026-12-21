@@ -684,7 +684,7 @@ struct JsonDeserializer[
     # is the token exactly as written, so a string keeps its quotes.
     def raw_bytes[
         kind: RawKind
-    ](mut self) raises DeserializationError -> Span[Byte, ImmUntrackedOrigin]:
+    ](mut self) raises DeserializationError -> Span[Byte, ImmUnsafeUntrackedOrigin]:
         self.cursor[].skip_ws()
         var start = self.cursor[].pos
 
@@ -708,7 +708,7 @@ struct JsonDeserializer[
             _skip_json_value(self.cursor[])
 
         # Origin-erased at the trait boundary; the borrowing type re-ties it.
-        return rebind[Span[Byte, ImmUntrackedOrigin]](
+        return rebind[Span[Byte, ImmUnsafeUntrackedOrigin]](
             self.cursor[].buf.as_bytes()[start : self.cursor[].pos]
         )
 

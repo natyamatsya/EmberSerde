@@ -72,7 +72,7 @@ trait BorrowingDeserializer(Deserializer):
 
     def raw_bytes[
         kind: RawKind
-    ](mut self) raises DeserializationError -> Span[Byte, ImmUntrackedOrigin]:
+    ](mut self) raises DeserializationError -> Span[Byte, ImmUnsafeUntrackedOrigin]:
         """Consumes one value and returns its raw wire bytes.
 
         Raises if the next value is not of `kind`. The span covers the whole

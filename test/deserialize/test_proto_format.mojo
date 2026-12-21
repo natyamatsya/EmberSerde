@@ -60,7 +60,7 @@ def test_varint_scalars() raises:
     assert_equal(s.i32, -1)
     assert_equal(s.i64, 300)
     assert_equal(s.u32, 150)
-    assert_equal(s.u64, UInt64.MAX)
+    assert_equal(s.u64, UInt64.max)
     assert_true(s.b)
     assert_equal(s.n, -2)
 

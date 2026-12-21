@@ -146,7 +146,7 @@ def apply_rename_policy[policy: RenamePolicy](declared: StaticString) -> String:
     comptime sep: StaticString = "_" if snake else "-" if kebab else ""
     comptime upper = screaming or policy == P.UpperCase
     comptime capitalize_from = (
-        0 if policy == P.PascalCase else 1 if policy == P.CamelCase else Int.MAX
+        0 if policy == P.PascalCase else 1 if policy == P.CamelCase else Int.max
     )
     var words = _split_words(declared)
     var out = String()

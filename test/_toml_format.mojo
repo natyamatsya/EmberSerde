@@ -346,7 +346,7 @@ struct TomlSerializer[origin: MutOrigin](Serializer):
     ](mut self, v: Scalar[dt]) raises SerializationError:
         self._expect_value()
         comptime if dt == DType.uint64:
-            if rebind[UInt64](v) > UInt64(Int64.MAX):
+            if rebind[UInt64](v) > UInt64(Int64.max):
                 raise SerializationError(
                     String("TOML integers are signed 64-bit"),
                     SerErrorKind.InvalidValue,
